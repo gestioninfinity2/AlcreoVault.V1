@@ -7,24 +7,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="description" content="AlcreoVault — Votre Système Financier Personnel"/>
-<title>AlcreoVault</title>
-<link rel="manifest" href="manifest.json"/>
+<title>AlcreoVault (Local Edition)</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"/>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 /* ═══════════════════════════════════════════════
    RESET & BASE
 ═══════════════════════════════════════════════ */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;font-family:'DM Sans','Segoe UI',sans-serif}
-:root{
+:root {
   --bg:#0F172A;--card:#1E293B;--cb:rgba(255,255,255,0.07);
   --text:#F1F5F9;--sub:#94A3B8;
   --inc:#818CF8;--exp:#FB7185;--pos:#34D399;--not:#F59E0B;
   --pri:#6366F1;--acc:#8B5CF6;--sur:rgba(255,255,255,0.05);
   --pri-dark:#4F46E5;
 }
-.light{
+.light {
   --bg:#F3F4F6;--card:#FFFFFF;--cb:rgba(0,0,0,0.07);
   --text:#1F2937;--sub:#9CA3AF;
   --inc:#6366F1;--exp:#F43F5E;--pos:#10B981;
@@ -62,7 +60,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit;-webkit-ta
 .nb-dot{width:14px;height:2px;border-radius:1px;background:var(--pri);margin-top:2px}
 
 /* ═══════════════════════════════════════════════
-   FAB
+   FAB (Bouton d'action flottant)
 ═══════════════════════════════════════════════ */
 #fab{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom,0));right:16px;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--pri-dark),var(--acc));color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(99,102,241,.5);z-index:60;animation:pulse 2.5s infinite;transition:transform .15s}
 #fab:active{transform:scale(.92)}
@@ -167,18 +165,13 @@ button{cursor:pointer;border:none;background:none;font-family:inherit;-webkit-ta
 .bk-val{font-size:11px;font-weight:700;min-width:58px;text-align:right;flex-shrink:0}
 
 /* ═══════════════════════════════════════════════
-   AUTH
+   WELCOME/ONBOARDING SCREEN
 ═══════════════════════════════════════════════ */
-#auth-screen{flex:1;overflow-y:auto;padding:32px 20px 40px;display:flex;flex-direction:column;align-items:center}
+#auth-screen{flex:1;overflow-y:auto;padding:32px 20px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .auth-logo{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#4F46E5,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 8px 24px rgba(99,102,241,.4);margin-bottom:16px}
 .auth-title{font-size:26px;font-weight:800;margin-bottom:4px;text-align:center}
 .auth-tag{font-size:13px;color:var(--sub);margin-bottom:32px;text-align:center}
 .auth-card{background:var(--card);border-radius:20px;padding:24px;width:100%;max-width:420px;border:1px solid var(--cb);box-shadow:0 4px 24px rgba(0,0,0,.1)}
-.tab-bar{display:flex;background:var(--sur);border-radius:12px;border:1px solid var(--cb);padding:4px;gap:4px;margin-bottom:20px}
-.tab-btn{flex:1;padding:10px;border-radius:9px;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;text-align:center;transition:all .2s;border:none;background:none;font-family:inherit}
-.tab-btn.on{background:linear-gradient(135deg,var(--pri-dark),var(--acc));color:#fff;font-weight:700}
-.auth-switch{text-align:center;margin-top:14px;font-size:12px;color:var(--sub);text-decoration:underline;cursor:pointer}
-.auth-error{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.3);border-radius:10px;padding:10px 13px;font-size:12px;color:#FB7185;margin-bottom:12px}
 
 /* ═══════════════════════════════════════════════
    SETTINGS
@@ -252,25 +245,13 @@ button{cursor:pointer;border:none;background:none;font-family:inherit;-webkit-ta
 'use strict';
 
 /* ═══════════════════════════════════════════════
-   CONFIG — ضع مفاتيح Supabase هنا
-═══════════════════════════════════════════════ */
-// ═══ ضع مفاتيحك هنا ═══════════════════════════════════
-const SUPABASE_URL      = 'ssb_publishable_75Rg-MZYGHI0YLTj16F1eg_S8UjVDV2';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwY2J6dHlxbHh4c3J5ZHpnc296Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2OTI2MTMsImV4cCI6MjA5NzI2ODYxM30.Pr2CG9UZtMBshMx3xSbRrjUwgTKtQWfWV95keJy39a0';
-// ════════════════════════════════════════════════════════
-
-// sb يُنشأ لاحقاً في boot() بأمان داخل try/catch
-let sb = null;
-
-/* ═══════════════════════════════════════════════
    TRANSLATIONS
 ═══════════════════════════════════════════════ */
 const TR = {
   fr:{
     appName:'AlcreoVault',tagline:'Votre Système Financier Personnel',
-    signIn:'Se connecter',signUp:'Créer un compte',email:'Email',password:'Mot de passe',
-    fullName:'Nom complet',forgotPwd:'Mot de passe oublié ?',
-    noAccount:"Pas de compte ? Créer un",hasAccount:'Déjà un compte ? Connexion',
+    signIn:'Créer un espace',email:'Email',password:'Mot de passe',
+    fullName:'Nom de l\'espace',forgotPwd:'Mot de passe oublié ?',
     navDash:'Tableau',navRep:'Rapports',navRem:'Rappels',navSet:'Paramètres',
     currentMonth:'Mois en cours',openingBalance:'Solde initial',income:'Revenus',
     expenses:'Dépenses',remainingBalance:'Solde restant',exportPdf:'PDF',
@@ -287,22 +268,21 @@ const TR = {
     settings:'Paramètres',appearance:'Apparence',darkMode:'Mode sombre',
     lightMode:'Mode clair',switchTheme:'Changer le thème',categories:'Catégories',
     language:'Langue',about:'À propos',designer:"Conçu avec ❤️ pour l'Algérie",
-    logout:'Déconnexion',account:'Compte',backup:'Sauvegarde',
-    backupDesc:'Données synchronisées avec Supabase',
+    logout:'Réinitialiser',account:'Profil local',backup:'Sauvegarde locale',
+    backupDesc:'Données enregistrées dans votre navigateur',
     newTx:'Nouvelle transaction',editTx:'Modifier',incomeType:'Revenu',expenseType:'Dépense',
-    category:'Catégorie',amount:'Montant (DA)',date:'Date',beneficiary:'Bénéficiaire',
+    category:'Catégorie',amount:'Montant',date:'Date',beneficiary:'Bénéficiaire',
     namePh:'Entrez un nom...',notes:'Notes',notesPh:'Note facultative...',
     cancel:'Annuler',save:'Enregistrer',add:'Ajouter',delete:'Supprimer',edit:'Modifier',
     deleteTitle:'Supprimer ?',deleteBody:'Cette action est irréversible.',
-    requiredField:'Champ obligatoire',authError:"Erreur d'authentification",
-    today:"Aujourd'hui",yesterday:'Hier',da:'DA',incCat:'revenu',expCat:'dépense',
+    requiredField:'Champ obligatoire',da:'DA',incCat:'revenu',expCat:'dépense',
+    currencyLbl:'Devise',
     cats:{1:'Salaire',2:'Loyer',3:'Alimentation',4:'Transport',5:'Shopping',6:'Santé',7:'Factures',8:'Divertissement',9:'Éducation',10:'Freelance'},
   },
   ar:{
     appName:'الكريوفولت',tagline:'نظامك المالي الشخصي',
-    signIn:'تسجيل الدخول',signUp:'إنشاء حساب',email:'البريد الإلكتروني',password:'كلمة المرور',
-    fullName:'الاسم الكامل',forgotPwd:'نسيت كلمة المرور؟',
-    noAccount:'ليس لديك حساب؟ إنشاء حساب',hasAccount:'لديك حساب؟ تسجيل الدخول',
+    signIn:'إنشاء مساحة مالية',email:'البريد الإلكتروني',password:'كلمة المرور',
+    fullName:'اسم المساحة / المستخدم',forgotPwd:'نسيت كلمة المرور؟',
     navDash:'التحكم',navRep:'التقارير',navRem:'التذكيرات',navSet:'الإعدادات',
     currentMonth:'الشهر الحالي',openingBalance:'الرصيد الافتتاحي',income:'الدخل',
     expenses:'المصاريف',remainingBalance:'الرصيد المتبقي',exportPdf:'PDF',
@@ -319,22 +299,21 @@ const TR = {
     settings:'الإعدادات',appearance:'المظهر',darkMode:'الوضع الداكن',
     lightMode:'الوضع الفاتح',switchTheme:'تغيير مظهر الواجهة',categories:'الفئات',
     language:'اللغة',about:'حول التطبيق',designer:'صُمِّم بـ ❤️ للجزائر',
-    logout:'تسجيل الخروج',account:'الحساب',backup:'النسخ الاحتياطي',
-    backupDesc:'بياناتك متزامنة مع Supabase',
+    logout:'تهيئة البيانات',account:'الحساب المحلي',backup:'النسخ الاحتياطي المحلي',
+    backupDesc:'البيانات محفوظة بالكامل في متصفحك',
     newTx:'معاملة جديدة',editTx:'تعديل',incomeType:'دخل',expenseType:'مصروف',
-    category:'الفئة',amount:'المبلغ (دج)',date:'التاريخ',beneficiary:'المستفيد',
+    category:'الفئة',amount:'المبلغ',date:'التاريخ',beneficiary:'المستفيد',
     namePh:'أدخل الاسم...',notes:'ملاحظات',notesPh:'ملاحظة اختيارية...',
     cancel:'إلغاء',save:'حفظ',add:'إضافة',delete:'حذف',edit:'تعديل',
     deleteTitle:'حذف؟',deleteBody:'لا يمكن التراجع عن هذا الإجراء.',
-    requiredField:'الحقل مطلوب',authError:'خطأ في المصادقة',
-    today:'اليوم',yesterday:'أمس',da:'دج',incCat:'دخل',expCat:'مصروف',
+    requiredField:'الحقل مطلوب',da:'دج',incCat:'دخل',expCat:'مصروف',
+    currencyLbl:'العملة',
     cats:{1:'الراتب',2:'الإيجار',3:'الغذاء',4:'النقل',5:'التسوق',6:'الصحة',7:'الفواتير',8:'الترفيه',9:'التعليم',10:'عمل حر'},
   },
   en:{
     appName:'AlcreoVault',tagline:'Your Personal Financial OS',
-    signIn:'Sign In',signUp:'Create Account',email:'Email',password:'Password',
-    fullName:'Full Name',forgotPwd:'Forgot password?',
-    noAccount:'No account? Sign up',hasAccount:'Already have an account? Sign in',
+    signIn:'Create Workspace',email:'Email',password:'Password',
+    fullName:'Workspace Name',forgotPwd:'Forgot password?',
     navDash:'Dashboard',navRep:'Reports',navRem:'Reminders',navSet:'Settings',
     currentMonth:'Current Month',openingBalance:'Opening Balance',income:'Income',
     expenses:'Expenses',remainingBalance:'Remaining Balance',exportPdf:'PDF',
@@ -351,15 +330,15 @@ const TR = {
     settings:'Settings',appearance:'Appearance',darkMode:'Dark Mode',
     lightMode:'Light Mode',switchTheme:'Switch interface theme',categories:'Categories',
     language:'Language',about:'About',designer:'Designed with ❤️ for Algeria',
-    logout:'Sign Out',account:'Account',backup:'Backup',
-    backupDesc:'Data synced with Supabase',
+    logout:'Reset App',account:'Local Workspace',backup:'Local Backup',
+    backupDesc:'All data saved in your browser',
     newTx:'New Transaction',editTx:'Edit Transaction',incomeType:'Income',expenseType:'Expense',
-    category:'Category',amount:'Amount (DA)',date:'Date',beneficiary:'Beneficiary',
+    category:'Category',amount:'Amount',date:'Date',beneficiary:'Beneficiary',
     namePh:'Enter name...',notes:'Notes',notesPh:'Optional note...',
     cancel:'Cancel',save:'Save',add:'Add',delete:'Delete',edit:'Edit',
     deleteTitle:'Delete?',deleteBody:'This action cannot be undone.',
-    requiredField:'Required field',authError:'Authentication error',
-    today:'Today',yesterday:'Yesterday',da:'DA',incCat:'income',expCat:'expense',
+    requiredField:'Required field',da:'DA',incCat:'income',expCat:'expense',
+    currencyLbl:'Currency',
     cats:{1:'Salary',2:'Rent',3:'Food',4:'Transport',5:'Shopping',6:'Health',7:'Bills',8:'Entertainment',9:'Education',10:'Freelance'},
   },
 };
@@ -372,12 +351,13 @@ const CAT_COLORS = {1:'#6366F1',2:'#F43F5E',3:'#F59E0B',4:'#3B82F6',5:'#8B5CF6',
 ═══════════════════════════════════════════════ */
 let S = {
   lang:'fr', dark:true, tab:'dash',
-  user:null, profile:null, categories:[],
+  profile:null, categories:[],
   transactions:[], reminders:[], monthBalance:null,
   month: new Date().getMonth(), year: new Date().getFullYear(),
   loading:true, dataLoading:false,
   addOpen:false, editTx:null, delId:null,
   addRemOpen:false, delRemId:null,
+  editOpnOpen:false,
   form:{cid:1,amt:'',type:'expense',date:today(),ben:'',note:''},
   remForm:{title:'',desc:'',repeat:'once'},
 };
@@ -386,7 +366,7 @@ function t(k){ return (TR[S.lang]||TR.fr)[k] || TR.fr[k] || k; }
 function tMonth(i){ return ((TR[S.lang]||TR.fr).months||[])[i]||''; }
 function tMonthS(i){ return ((TR[S.lang]||TR.fr).monthsShort||[])[i]||''; }
 function today(){ return new Date().toISOString().slice(0,10); }
-function fmtDA(n){ return Number(n||0).toLocaleString('fr-DZ')+' DA'; }
+function fmtDA(n){ return Number(n||0).toLocaleString(S.lang === 'ar' ? 'ar-DZ' : 'fr-DZ') + ' ' + (S.profile?.currency || 'DA'); }
 function monthKey(){ return `${S.year}-${String(S.month+1).padStart(2,'0')}`; }
 function hexRgba(hex,a){ const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16); return `rgba(${r},${g},${b},${a})`; }
 function uuid(){ return crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36); }
@@ -398,7 +378,20 @@ function fmtDate(d){
 }
 
 /* ═══════════════════════════════════════════════
-   COMPUTED
+   OFFLINE STORAGE CORE HELPERS
+═══════════════════════════════════════════════ */
+function getLocalData(key, fallback=[]) {
+  try {
+    const data = localStorage.getItem('vault_' + key);
+    return data ? JSON.parse(data) : fallback;
+  } catch(e) { return fallback; }
+}
+function setLocalData(key, data) {
+  try { localStorage.setItem('vault_' + key, JSON.stringify(data)); } catch(e) {}
+}
+
+/* ═══════════════════════════════════════════════
+   COMPUTED VALUES
 ═══════════════════════════════════════════════ */
 function computed(){
   const inc = S.transactions.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount),0);
@@ -407,7 +400,7 @@ function computed(){
   const rem = opn+inc-exp;
   const sr  = inc>0?Math.max(0,((inc-exp)/inc)*100):0;
   const cats= (S.categories||[]).filter(c=>c.type==='expense').map(c=>{
-    const v=S.transactions.filter(x=>x.type==='expense'&&x.category_id===c.id).reduce((s,x)=>s+Number(x.amount),0);
+    const v=S.transactions.filter(x=>x.type==='expense'&&x.category_id==c.id).reduce((s,x)=>s+Number(x.amount),0);
     return {...c,value:v};
   }).filter(c=>c.value>0).sort((a,b)=>b.value-a.value);
   return {inc,exp,opn,rem,sr,catBreak:cats};
@@ -419,6 +412,7 @@ function computed(){
 let snackTimer;
 function snack(msg,ok=true){
   const el=document.getElementById('snackbar');
+  if(!el) return;
   el.textContent=msg;
   el.style.background=ok?'#1E293B':'rgba(244,63,94,.9)';
   el.classList.add('show');
@@ -427,79 +421,268 @@ function snack(msg,ok=true){
 }
 
 /* ═══════════════════════════════════════════════
-   SUPABASE CALLS
+   LOCAL DATA ACTIONS
 ═══════════════════════════════════════════════ */
 async function loadCategories(){
-  if(!S.user) return;
-  const {data}=await sb.from('categories').select('*').eq('user_id',S.user.id).eq('is_active',true).order('sort_order');
-  S.categories=data||[];
+  let cats = getLocalData('categories', []);
+  if(cats.length === 0){
+    cats = [
+      { id: 1, name_fr: 'Salaire', name_ar: 'الراتب', name_en: 'Salary', type: 'income', color: '#6366F1', sort_order: 1 },
+      { id: 2, name_fr: 'Loyer', name_ar: 'الإيجار', name_en: 'Rent', type: 'expense', color: '#F43F5E', sort_order: 2 },
+      { id: 3, name_fr: 'Alimentation', name_ar: 'الغذاء', name_en: 'Food', type: 'expense', color: '#F59E0B', sort_order: 3 },
+      { id: 4, name_fr: 'Transport', name_ar: 'النقل', name_en: 'Transport', type: 'expense', color: '#3B82F6', sort_order: 4 },
+      { id: 5, name_fr: 'Shopping', name_ar: 'التسوق', name_en: 'Shopping', type: 'expense', color: '#8B5CF6', sort_order: 5 },
+      { id: 6, name_fr: 'Santé', name_ar: 'الصحة', name_en: 'Health', type: 'expense', color: '#10B981', sort_order: 6 },
+      { id: 7, name_fr: 'Factures', name_ar: 'الفواتير', name_en: 'Bills', type: 'expense', color: '#EF4444', sort_order: 7 },
+      { id: 8, name_fr: 'Divertissement', name_ar: 'الترفيه', name_en: 'Entertainment', type: 'expense', color: '#EC4899', sort_order: 8 },
+      { id: 9, name_fr: 'Éducation', name_ar: 'التعليم', name_en: 'Education', type: 'expense', color: '#06B6D4', sort_order: 9 },
+      { id: 10, name_fr: 'Freelance', name_ar: 'عمل حر', name_en: 'Freelance', type: 'income', color: '#84CC16', sort_order: 10 }
+    ];
+    setLocalData('categories', cats);
+  }
+  S.categories = cats;
 }
+
 async function loadMonthData(){
-  if(!S.user) return;
   S.dataLoading=true; render();
-  const mk=monthKey();
-  const from=`${S.year}-${String(S.month+1).padStart(2,'0')}-01`;
-  const to  =`${S.year}-${String(S.month+1).padStart(2,'0')}-31`;
-  const [txRes,balRes]=await Promise.all([
-    sb.from('transactions').select('*,categories(*)').eq('user_id',S.user.id).gte('date',from).lte('date',to).order('date',{ascending:false}),
-    sb.from('monthly_balances').select('*').eq('user_id',S.user.id).eq('month_year',mk).maybeSingle(),
-  ]);
-  S.transactions=txRes.data||[];
-  S.monthBalance=balRes.data;
-  S.dataLoading=false; render();
+  const mk = monthKey();
+  const txs = getLocalData('transactions', []);
+  
+  S.transactions = txs.filter(t => {
+    const d = new Date(t.date);
+    return d.getMonth() === S.month && d.getFullYear() === S.year;
+  }).sort((a,b) => new Date(b.date) - new Date(a.date));
+
+  const bals = getLocalData('balances', {});
+  S.monthBalance = bals[mk] || { opening_balance: 0 };
+  S.dataLoading=false;
+  render();
 }
+
 async function loadReminders(){
-  if(!S.user) return;
-  const {data}=await sb.from('reminders').select('*').eq('user_id',S.user.id).order('remind_at');
-  S.reminders=data||[];
+  S.reminders = getLocalData('reminders', []);
 }
+
 async function saveTx(){
   const f=S.form;
   if(!f.amt||!f.ben){snack(t('requiredField'),false);return;}
   const cats=S.categories.filter(c=>c.type===f.type);
-  const cid=S.categories.find(c=>c.id===f.cid)?.id || cats[0]?.id;
-  const payload={user_id:S.user.id,category_id:cid,amount:parseFloat(f.amt),type:f.type,date:f.date,beneficiary:f.ben,note:f.note||null};
+  const cid=S.categories.find(c=>c.id==f.cid)?.id || cats[0]?.id;
+
+  let txs = getLocalData('transactions', []);
+  const payload = {
+    id: S.editTx ? S.editTx.id : uuid(),
+    category_id: cid,
+    amount: parseFloat(f.amt),
+    type: f.type,
+    date: f.date,
+    beneficiary: f.ben,
+    note: f.note||null
+  };
+
   if(S.editTx){
-    await sb.from('transactions').update(payload).eq('id',S.editTx.id);
+    txs = txs.map(t => t.id === S.editTx.id ? payload : t);
     snack('✅ '+t('save'));
   } else {
-    await sb.from('transactions').insert(payload);
+    txs.push(payload);
     snack('✅ '+t('add'));
   }
+
+  setLocalData('transactions', txs);
   S.addOpen=false; S.editTx=null;
   S.form={cid:1,amt:'',type:'expense',date:today(),ben:'',note:''};
   await loadMonthData();
 }
+
 async function deleteTx(id){
-  await sb.from('transactions').delete().eq('id',id);
+  let txs = getLocalData('transactions', []);
+  txs = txs.filter(t => t.id != id);
+  setLocalData('transactions', txs);
   S.delId=null; snack('🗑️ '+t('delete'));
   await loadMonthData();
 }
+
 async function saveReminder(){
   const f=S.remForm;
   if(!f.title){snack(t('requiredField'),false);return;}
-  await sb.from('reminders').insert({user_id:S.user.id,title:f.title,description:f.desc||null,remind_at:new Date(Date.now()+3600000).toISOString(),repeat_type:f.repeat,is_active:true});
+  let rems = getLocalData('reminders', []);
+  rems.push({
+    id: uuid(),
+    title: f.title,
+    description: f.desc||null,
+    remind_at: new Date(Date.now()+3600000).toISOString(),
+    repeat_type: f.repeat,
+    is_active: true
+  });
+  setLocalData('reminders', rems);
   S.addRemOpen=false; S.remForm={title:'',desc:'',repeat:'once'};
   snack('✅ '+t('add')); await loadReminders(); render();
 }
+
 async function toggleReminder(id){
-  const r=S.reminders.find(x=>x.id===id); if(!r) return;
-  await sb.from('reminders').update({is_active:!r.is_active}).eq('id',id);
+  let rems = getLocalData('reminders', []);
+  rems = rems.map(x => x.id == id ? {...x, is_active: !x.is_active} : x);
+  setLocalData('reminders', rems);
   await loadReminders(); render();
 }
+
 async function deleteReminder(id){
-  await sb.from('reminders').delete().eq('id',id);
+  let rems = getLocalData('reminders', []);
+  rems = rems.filter(x => x.id != id);
+  setLocalData('reminders', rems);
   S.delRemId=null; snack('🗑️ '+t('delete'));
   await loadReminders(); render();
 }
 
-/* ═══════════════════════════════════════════════
-   SVG HELPERS
-═══════════════════════════════════════════════ */
-const svg=(d,c='currentColor',s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${Array.isArray(d)?d.map(p=>`<path d="${p}"/>`).join(''):Array.from(d.matchAll(/[Mm][^Mm]*/g)).map(m=>`<path d="${m[0].trim()}"/>`).join('')}</svg>`;
+async function saveOpeningBalance(val){
+  const amt = parseFloat(val) || 0;
+  const mk = monthKey();
+  let bals = getLocalData('balances', {});
+  bals[mk] = { opening_balance: amt };
+  setLocalData('balances', bals);
+  await loadMonthData();
+  S.editOpnOpen = false;
+  snack('✅ ' + t('save'));
+  render();
+}
 
 /* ═══════════════════════════════════════════════
-   PAGES HTML
+   EXPORT PDF/REPORT IMPLEMENTATION
+═══════════════════════════════════════════════ */
+function exportPdf(){
+  const {inc, exp, opn, rem} = computed();
+  const printWindow = window.open('', '_blank');
+  const title = `AlcreoVault - ${tMonth(S.month)} ${S.year}`;
+  const txRows = S.transactions.map(tx => {
+    const cat = S.categories.find(c => c.id == tx.category_id) || {};
+    const catName = (S.lang === 'ar' ? cat.name_ar : S.lang === 'en' ? cat.name_en : cat.name_fr) || '—';
+    return `
+      <tr>
+        <td>${tx.date}</td>
+        <td>${tx.beneficiary || '—'}</td>
+        <td>${catName}</td>
+        <td style="color:${tx.type === 'income' ? '#10B981' : '#EF4444'}; font-weight:bold;">
+          ${tx.type === 'income' ? '+' : '-'}${fmtDA(tx.amount)}
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  printWindow.document.write(`
+    <html>
+    <head>
+      <title>${title}</title>
+      <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 40px; color: #1E293B; background: #fff; direction: ${S.lang === 'ar' ? 'rtl' : 'ltr'}; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #E2E8F0; padding-bottom: 20px; margin-bottom: 30px; }
+        .title { font-size: 28px; font-weight: bold; color: #4F46E5; }
+        .meta { text-align: ${S.lang === 'ar' ? 'left' : 'right'}; font-size: 14px; color: #64748B; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px; }
+        .card { background: #F8FAFC; border: 1px solid #E2E8F0; padding: 15px; border-radius: 8px; }
+        .card-lbl { font-size: 11px; color: #64748B; text-transform: uppercase; font-weight: bold; margin-bottom: 5px; }
+        .card-val { font-size: 18px; font-weight: bold; color: #0F172A; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #F1F5F9; text-align: ${S.lang === 'ar' ? 'right' : 'left'}; padding: 12px; font-size: 13px; color: #475569; border-bottom: 2px solid #E2E8F0; }
+        td { padding: 12px; border-bottom: 1px solid #E2E8F0; font-size: 13px; color: #334155; text-align: ${S.lang === 'ar' ? 'right' : 'left'}; }
+        .footer { margin-top: 50px; text-align: center; font-size: 11px; color: #94A3B8; border-top: 1px solid #E2E8F0; padding-top: 20px; }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <div>
+          <div class="title">AlcreoVault</div>
+          <div style="font-size:14px; color:#64748B;">${t('tagline')}</div>
+        </div>
+        <div class="meta">
+          <div style="font-weight:bold;">${tMonth(S.month)} ${S.year}</div>
+          <div>Généré le: ${new Date().toLocaleDateString()}</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="card-lbl">${t('openingBalance')}</div><div class="card-val">${fmtDA(opn)}</div></div>
+        <div class="card"><div class="card-lbl">${t('income')}</div><div class="card-val" style="color:#10B981;">${fmtDA(inc)}</div></div>
+        <div class="card"><div class="card-lbl">${t('expenses')}</div><div class="card-val" style="color:#EF4444;">${fmtDA(exp)}</div></div>
+        <div class="card"><div class="card-lbl">${t('remainingBalance')}</div><div class="card-val" style="color:#4F46E5;">${fmtDA(rem)}</div></div>
+      </div>
+      <h3>${t('transactions')}</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Bénéficiaire / Source</th>
+            <th>Catégorie</th>
+            <th>Montant</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${txRows || `<tr><td colspan="4" style="text-align:center; color:#94A3B8;">${t('noTransactions')}</td></tr>`}
+        </tbody>
+      </table>
+      <div class="footer">
+        AlcreoVault — ${t('designer')}
+      </div>
+      <script>
+        window.onload = function() { window.print(); }
+      <\/script>
+    </body>
+    </html>
+  `);
+  printWindow.document.close();
+}
+
+/* ═══════════════════════════════════════════════
+   EXPORT & IMPORT BACKUP FILE (JSON)
+═══════════════════════════════════════════════ */
+function exportJSONBackup() {
+  const backupData = {
+    profile: getLocalData('profile', null),
+    categories: getLocalData('categories', []),
+    transactions: getLocalData('transactions', []),
+    balances: getLocalData('balances', {}),
+    reminders: getLocalData('reminders', [])
+  };
+  
+  const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `AlcreoVault_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  snack('📦 Backup exporté avec succès');
+}
+
+function triggerImportInput() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = evt => {
+      try {
+        const imported = JSON.parse(evt.target.result);
+        if (imported.profile) setLocalData('profile', imported.profile);
+        if (imported.categories) setLocalData('categories', imported.categories);
+        if (imported.transactions) setLocalData('transactions', imported.transactions);
+        if (imported.balances) setLocalData('balances', imported.balances);
+        if (imported.reminders) setLocalData('reminders', imported.reminders);
+        
+        snack('⚡ Données importées ! Rechargement...', true);
+        setTimeout(() => location.reload(), 1500);
+      } catch(err) {
+        snack('❌ Fichier de sauvegarde invalide', false);
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+/* ═══════════════════════════════════════════════
+   PAGES COMPONENTS
 ═══════════════════════════════════════════════ */
 function pageDash(){
   const {inc,exp,opn,rem,catBreak}=computed();
@@ -527,7 +710,10 @@ function pageDash(){
       </div>
     </div>
     <div class="hero-grid">
-      <div><div class="hero-stat-lbl">${t('openingBalance')}</div><div class="hero-stat-val" style="color:rgba(255,255,255,.9)">${fmtDA(opn)}</div></div>
+      <div onclick="openEditOpn()" style="cursor:pointer; background:rgba(255,255,255,0.05); padding:6px; border-radius:10px;">
+        <div class="hero-stat-lbl">${t('openingBalance')} ✏️</div>
+        <div class="hero-stat-val" style="color:rgba(255,255,255,.9)">${fmtDA(opn)}</div>
+      </div>
       <div><div class="hero-stat-lbl">${t('income')}</div><div class="hero-stat-val" style="color:#A5F3FC">${fmtDA(inc)}</div></div>
       <div><div class="hero-stat-lbl">${t('expenses')}</div><div class="hero-stat-val" style="color:#FCA5A5">${fmtDA(exp)}</div></div>
     </div>
@@ -536,7 +722,7 @@ function pageDash(){
         <div class="hero-lbl">${t('remainingBalance')}</div>
         <div class="hero-bal">${fmtDA(rem)}</div>
       </div>
-      <button class="hero-pdf" onclick="snack('PDF bientôt disponible 📄')">📄 ${t('exportPdf')}</button>
+      <button class="hero-pdf" onclick="exportPdf()">📄 ${t('exportPdf')}</button>
     </div>
   </div>
 
@@ -562,9 +748,9 @@ function pageDash(){
     ${S.dataLoading?'<div style="text-align:center;padding:20px"><div class="spinner" style="margin:0 auto"></div></div>'
     :S.transactions.length===0?`<div style="text-align:center;padding:20px;color:var(--sub);font-size:13px">${t('noTransactions')}</div>`
     :S.transactions.slice(0,10).map(tx=>{
-      const cat=S.categories.find(c=>c.id===tx.category_id)||{};
+      const cat=S.categories.find(c=>c.id==tx.category_id)||{};
       const color=cat.color||CAT_COLORS[1];
-      const emoji=CAT_EMOJIS[Object.keys(CAT_EMOJIS).find(k=>cat.sort_order==k)]||'💰';
+      const emoji=CAT_EMOJIS[cat.sort_order]||'💰';
       const catName=(S.lang==='ar'?cat.name_ar:S.lang==='en'?cat.name_en:cat.name_fr)||'—';
       return `<div class="tx-row">
         <div class="tx-ico" style="background:${hexRgba(color,.15)}">${emoji}</div>
@@ -727,6 +913,15 @@ function pageSet(){
     </div>
   </div>
 
+  <!-- Backup & Restore -->
+  <div class="cd">
+    <div style="font-weight:700;font-size:13px;margin-bottom:12px">💾 Export / Import (Backup)</div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-gh" style="flex:1; font-size:12px;" onclick="exportJSONBackup()">📤 Export Backup</button>
+      <button class="btn-gh" style="flex:1; font-size:12px;" onclick="triggerImportInput()">📥 Import Backup</button>
+    </div>
+  </div>
+
   <!-- Categories -->
   <div class="cd">
     <div style="font-weight:700;font-size:13px;margin-bottom:12px">${t('categories')}</div>
@@ -750,12 +945,12 @@ function pageSet(){
       <div style="width:44px;height:44px;border-radius:22px;background:rgba(99,102,241,.15);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--pri)">${(profile.full_name||'U')[0].toUpperCase()}</div>
       <div>
         <div style="font-weight:700;font-size:14px">${profile.full_name||'—'}</div>
-        <div style="font-size:11px;color:var(--sub)">${profile.currency||'DZD'}</div>
+        <div style="font-size:11px;color:var(--sub)">${profile.currency||'DA'}</div>
       </div>
     </div>
     <div style="height:1px;background:var(--cb);margin-bottom:12px"></div>
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:18px">☁️</span>
+      <span style="font-size:18px">🛡️</span>
       <div style="flex:1">
         <div style="font-size:13px;font-weight:600">${t('backup')}</div>
         <div style="font-size:11px;color:var(--sub)">${t('backupDesc')}</div>
@@ -769,23 +964,22 @@ function pageSet(){
     <div style="font-size:20px;font-weight:800;margin-bottom:3px">AlcreoVault</div>
     <div style="font-size:11px;opacity:.7;margin-bottom:18px">${t('tagline')}</div>
     <div class="about-row">
-      ${[{e:'👤',l:'Touati Billal'},{e:'🌍',l:'Algeria'},{e:'✅',l:'v1.0.0'}].map(x=>`
+      ${[{e:'👤',l:'Touati Billal'},{e:'🌍',l:'Algeria'},{e:'✅',l:'v1.1.0'}].map(x=>`
         <div><div class="about-ico">${x.e}</div><div style="font-size:10px;opacity:.85">${x.l}</div></div>`).join('')}
     </div>
     <div style="font-size:10px;opacity:.4">${t('designer')}</div>
   </div>
 
-  <button class="logout-btn" onclick="confirmLogout()">🚪 ${t('logout')}</button>
+  <button class="logout-btn" onclick="confirmLogout()">🗑️ ${t('logout')}</button>
   <div class="spacer"></div></div>`;
 }
 
 /* ═══════════════════════════════════════════════
-   MODALS HTML
+   MODAL DIALOGS
 ═══════════════════════════════════════════════ */
 function modalAdd(){
   const f=S.form;
   const cats=S.categories.filter(c=>c.type===f.type);
-  const selCat=cats.find(c=>c.id===f.cid)||cats[0];
   const amtColor=f.type==='income'?'var(--inc)':'var(--exp)';
   return `<div class="overlay" onclick="closeAdd()">
     <div class="sheet slideUp" onclick="event.stopPropagation()">
@@ -801,14 +995,14 @@ function modalAdd(){
       </div>
       <!-- Amount -->
       <div style="background:${f.type==='income'?'rgba(129,140,248,.08)':'rgba(251,113,133,.08)'};border:1px solid ${f.type==='income'?'rgba(129,140,248,.3)':'rgba(251,113,133,.3)'};border-radius:14px;padding:10px 14px;display:flex;align-items:center;margin-bottom:14px">
-        <span style="font-size:18px;font-weight:800;color:${amtColor};margin-right:8px">${t('da')}</span>
+        <span style="font-size:18px;font-weight:800;color:${amtColor};margin-right:8px">${S.profile?.currency || 'DA'}</span>
         <input class="inp" style="border:none;background:transparent;font-size:24px;font-weight:800;color:${amtColor};padding:0;flex:1" type="number" placeholder="0" value="${f.amt}" oninput="S.form.amt=this.value" inputmode="decimal"/>
       </div>
       <!-- Category -->
       <div class="lbl">${t('category')}</div>
       <div class="cat-chips">
         ${cats.map(c=>{
-          const sel=c.id===f.cid||(f.cid===1&&cats[0]?.id===c.id);
+          const sel=c.id == f.cid || (f.cid == 1 && cats[0]?.id == c.id);
           const name=S.lang==='ar'?c.name_ar:S.lang==='en'?c.name_en:c.name_fr;
           return `<button class="cat-chip${sel?' on':''}" style="${sel?`background:${hexRgba(c.color,.18)};border-color:${c.color};color:${c.color};border-width:1.5px`:''}" onclick="S.form.cid='${c.id}';render()">
             ${CAT_EMOJIS[c.sort_order]||'💰'} ${name}
@@ -898,57 +1092,82 @@ function modalAddRem(){
   </div>`;
 }
 
+function modalEditOpn(){
+  return `
+  <div class="overlay overlay-center" onclick="S.editOpnOpen=false;render()">
+    <div class="modal-box scaleIn" onclick="event.stopPropagation()">
+      <div style="font-size:40px;margin-bottom:12px">💰</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:7px">${t('openingBalance')}</div>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:20px">Définissez le solde initial pour ${tMonth(S.month)} ${S.year}</div>
+      <div class="inp-group">
+        <input class="inp" id="opn-val-input" type="number" placeholder="0" value="${S.monthBalance?.opening_balance || ''}" style="text-align:center; font-size:18px; font-weight:bold; color:var(--pri);" />
+      </div>
+      <div class="btn-row">
+        <button class="btn-gh" onclick="S.editOpnOpen=false;render()">${t('cancel')}</button>
+        <button class="btn-pri" onclick="saveOpeningBalance(document.getElementById('opn-val-input').value)">${t('save')}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
 /* ═══════════════════════════════════════════════
-   AUTH PAGE
+   ONBOARDING SCREEN
 ═══════════════════════════════════════════════ */
-function renderAuth(authTab='signin', error=''){
+function renderOnboarding(){
   const app=document.getElementById('app');
+  if(!app) return;
   app.innerHTML=`
   <div id="auth-screen">
     <div class="auth-logo">💰</div>
     <div class="auth-title">AlcreoVault</div>
     <div class="auth-tag">${t('tagline')}</div>
-    <div class="auth-card">
-      <div class="tab-bar">
-        <button class="tab-btn${authTab==='signin'?' on':''}" onclick="renderAuth('signin')">${t('signIn')}</button>
-        <button class="tab-btn${authTab==='signup'?' on':''}" onclick="renderAuth('signup')">${t('signUp')}</button>
+    <div class="auth-card scaleIn">
+      <div style="font-size:16px; font-weight:700; margin-bottom:16px; text-align:center;">✨ ${t('signIn')}</div>
+      
+      <div class="inp-group">
+        <label class="lbl">${t('fullName')}</label>
+        <input id="ob-name" class="inp" type="text" placeholder="Ex: Mon Portefeuille..." value="Coffre Personnel"/>
       </div>
-      ${error?`<div class="auth-error">${error}</div>`:''}
-      ${authTab==='signup'?`<div class="inp-group"><label class="lbl">${t('fullName')}</label><input id="a-name" class="inp" type="text" placeholder="${t('fullName')}"/></div>`:''}
-      <div class="inp-group"><label class="lbl">${t('email')}</label><input id="a-email" class="inp" type="email" placeholder="email@example.com" autocomplete="email"/></div>
-      <div class="inp-group"><label class="lbl">${t('password')}</label><input id="a-pass" class="inp" type="password" placeholder="••••••••" autocomplete="${authTab==='signin'?'current-password':'new-password'}"/></div>
-      <button class="btn-pri" onclick="submitAuth('${authTab}')">${authTab==='signin'?t('signIn'):t('signUp')}</button>
-      <div class="auth-switch" onclick="renderAuth('${authTab==='signin'?'signup':'signin'}')">${authTab==='signin'?t('noAccount'):t('hasAccount')}</div>
+      
+      <div class="inp-group">
+        <label class="lbl">${t('currencyLbl')}</label>
+        <input id="ob-currency" class="inp" type="text" placeholder="Ex: DA, دج, USD, EUR..." value="DA"/>
+      </div>
+      
+      <button class="btn-pri" style="margin-top:10px;" onclick="submitOnboarding()">🚀 C'est parti !</button>
     </div>
   </div>`;
 }
 
-async function submitAuth(tab){
-  const email=(document.getElementById('a-email')||{}).value?.trim();
-  const pass =(document.getElementById('a-pass') ||{}).value;
-  const name =(document.getElementById('a-name') ||{}).value?.trim();
-  if(!email||!pass){renderAuth(tab,t('requiredField'));return;}
-  if(tab==='signup'&&!name){renderAuth(tab,t('requiredField'));return;}
-  const btn=document.querySelector('.btn-pri');
-  if(btn){btn.textContent='...';btn.disabled=true;}
-  try{
-    if(tab==='signin'){
-      const {error}=await sb.auth.signInWithPassword({email,password:pass});
-      if(error) throw error;
-    } else {
-      const {error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name}}});
-      if(error) throw error;
-      renderAuth('signin','✅ Compte créé ! Vérifiez votre email puis connectez-vous.');
-      return;
-    }
-  }catch(e){renderAuth(tab,e.message);}
+function submitOnboarding() {
+  const name = document.getElementById('ob-name').value.trim();
+  const currency = document.getElementById('ob-currency').value.trim();
+  
+  if(!name || !currency) {
+    snack(t('requiredField'), false);
+    return;
+  }
+  
+  const profile = {
+    full_name: name,
+    currency: currency
+  };
+  
+  setLocalData('profile', profile);
+  S.profile = profile;
+  
+  snack('✨ Espace local créé avec succès !');
+  setTimeout(() => {
+    S.loading = false;
+    render();
+  }, 1000);
 }
 
 /* ═══════════════════════════════════════════════
-   MAIN RENDER
+   MAIN RENDER PIPELINE
 ═══════════════════════════════════════════════ */
 function render(){
-  if(!S.user){renderAuth();return;}
+  if(!S.profile){renderOnboarding();return;}
   const rtl=S.lang==='ar';
   document.documentElement.setAttribute('lang',S.lang);
   document.documentElement.setAttribute('dir',rtl?'rtl':'ltr');
@@ -965,7 +1184,9 @@ function render(){
     {id:'set', label:t('navSet'), ico:'⚙️'},
   ];
 
-  document.getElementById('app').innerHTML=`
+  const app = document.getElementById('app');
+  if(!app) return;
+  app.innerHTML=`
     <div id="scroll-area">${pageHTML}</div>
     <nav id="bottom-nav">
       ${nav.map(n=>`
@@ -982,257 +1203,78 @@ function render(){
     ${S.delId?modalDel():''}
     ${S.addRemOpen?modalAddRem():''}
     ${S.delRemId?modalDelRem():''}
+    ${S.editOpnOpen?modalEditOpn():''}
   `;
 }
 
 /* ═══════════════════════════════════════════════
-   ACTIONS
+   USER ACTIONS
 ═══════════════════════════════════════════════ */
 function setTab(id){S.tab=id;render();document.getElementById('scroll-area')?.scrollTo(0,0);}
 function setLang(l){S.lang=l;localStorage.setItem('lang',l);render();}
 function toggleDark(){S.dark=!S.dark;localStorage.setItem('dark',S.dark);render();}
 function prevMonth(){if(S.month===0){S.month=11;S.year--;}else S.month--;loadMonthData();}
 function nextMonth(){if(S.month===11){S.month=0;S.year++;}else S.month++;loadMonthData();}
-function openAdd(){S.editTx=null;S.form={cid:S.categories[0]?.id||1,amt:'',type:'expense',date:today(),ben:'',note:''};S.addOpen=true;render();}
+function openAdd(){
+  S.editTx=null;
+  const expenseCats = S.categories.filter(c => c.type === 'expense');
+  S.form={
+    cid: expenseCats[0]?.id || (S.categories[0]?.id || 1),
+    amt:'',
+    type:'expense',
+    date:today(),
+    ben:'',
+    note:''
+  };
+  S.addOpen=true;
+  render();
+}
+function openEditOpn(){
+  S.editOpnOpen = true;
+  render();
+}
 function closeAdd(){S.addOpen=false;S.editTx=null;render();}
 function setFormType(v){S.form.type=v;S.form.cid=S.categories.filter(c=>c.type===v)[0]?.id;render();}
 function askDel(id){S.delId=id;render();}
 function editTx(id){
-  const tx=S.transactions.find(x=>x.id===id);if(!tx)return;
+  const tx=S.transactions.find(x=>x.id==id);if(!tx)return;
   S.editTx=tx;S.form={cid:tx.category_id,amt:String(tx.amount),type:tx.type,date:tx.date,ben:tx.beneficiary||'',note:tx.note||''};
   S.addOpen=true;render();
 }
 function confirmLogout(){
-  if(confirm(t('logout')+' ?')) sb.auth.signOut();
+  if(confirm("Voulez-vous réinitialiser l'application ? Toutes vos données locales seront supprimées ! / هل تريد مسح وتهيئة كافة البيانات المحلية؟")) {
+    localStorage.clear();
+    location.reload();
+  }
 }
 
 /* ═══════════════════════════════════════════════
-   BOOT
-═══════════════════════════════════════════════ */
-async function boot(){
-  // Load saved preferences
-  S.lang = localStorage.getItem('lang')||'fr';
-  S.dark = localStorage.getItem('dark')!=='false';
-
-  // ── Check Supabase keys ───────────────────────
-  if(SUPABASE_URL==='YOUR_SUPABASE_URL'||SUPABASE_ANON_KEY==='YOUR_SUPABASE_ANON_KEY'){
-    document.getElementById('app').innerHTML=`
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;gap:16px">
-        <div style="font-size:48px">⚙️</div>
-        <div style="font-size:20px;font-weight:800;color:#F1F5F9">إعداد مطلوب</div>
-        <div style="font-size:14px;color:#94A3B8;max-width:320px;line-height:1.6">
-          افتح ملف <code style="background:#1E293B;padding:2px 6px;border-radius:4px;color:#818CF8">index.html</code>
-          وضع مفاتيح Supabase في أعلى السكريبت:
-        </div>
-        <div style="background:#1E293B;border-radius:12px;padding:16px;text-align:left;width:100%;max-width:380px;font-size:12px;color:#A5F3FC;line-height:2;border:1px solid rgba(255,255,255,0.07)">
-          <div style="color:#94A3B8;margin-bottom:8px">// ابحث عن هذين السطرين وغيّرهما:</div>
-          const SUPABASE_URL = '<span style="color:#FB7185">YOUR_SUPABASE_URL</span>';<br>
-          const SUPABASE_ANON_KEY = '<span style="color:#FB7185">YOUR_SUPABASE_ANON_KEY</span>';
-        </div>
-        <div style="font-size:13px;color:#94A3B8">
-          ثم احفظ الملف وأعد فتحه
-        </div>
-        <a href="https://supabase.com" target="_blank" style="background:linear-gradient(135deg,#4F46E5,#8B5CF6);color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px">
-          فتح Supabase →
-        </a>
-      </div>`;
-    return;
-  }
-
-  // ── Auth state listener ───────────────────────
-  let authResolved = false;
-
-  sb.auth.onAuthStateChange(async(event, session)=>{
-    const wasUser = S.user;
-    S.user = session?.user || null;
-
-    if(S.user && !wasUser){
-      try{
-        const {data:p} = await sb.from('profiles').select('*').eq('id',S.user.id).single();
-        S.profile = p;
-      }catch(e){ S.profile = null; }
-      await loadCategories();
-      await loadMonthData();
-      await loadReminders();
-    } else if(!S.user && wasUser){
-      S.profile=null; S.categories=[]; S.transactions=[]; S.reminders=[]; S.monthBalance=null;
-    }
-
-    if(!authResolved){
-      authResolved = true;
-      S.loading = false;
-    }
-    render();
-  });
-
-  // ── Get current session immediately ──────────
-  try{
-    const {data:{session}, error} = await sb.auth.getSession();
-    if(error) throw error;
-    if(!session && !authResolved){
-      // No session — show auth screen now, don't wait
-      authResolved = true;
-      S.loading = false;
-      render();
-    }
-  } catch(err){
-    // Supabase unreachable (wrong keys, no internet, file:// CORS)
-    authResolved = true;
-    S.loading = false;
-    showConnectionError(err.message);
-  }
-
-  // ── Fallback timeout (3s) — never freeze ─────
-  setTimeout(()=>{
-    if(!authResolved){
-      authResolved = true;
-      S.loading = false;
-      render();
-    }
-  }, 3000);
-}
-
-function showConnectionError(msg){
-  const isWrongKeys = msg && (msg.includes('fetch') || msg.includes('Failed') || msg.includes('network'));
-  document.getElementById('app').innerHTML=`
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:14px">
-      <div style="font-size:48px">${isWrongKeys?'🔌':'❌'}</div>
-      <div style="font-size:19px;font-weight:800;color:#F1F5F9">${isWrongKeys?'خطأ في الاتصال':'خطأ في الإعداد'}</div>
-      <div style="font-size:13px;color:#94A3B8;max-width:300px;line-height:1.7">
-        ${isWrongKeys
-          ? 'تأكد من:\n① مفاتيح Supabase صحيحة\n② الاتصال بالإنترنت\n③ فتح الملف من خادم وليس مباشرة'
-          : msg}
-      </div>
-      <div style="background:#1E293B;border-radius:12px;padding:14px;width:100%;max-width:360px;font-size:12px;color:#94A3B8;border:1px solid rgba(255,255,255,0.07);text-align:left">
-        <div style="color:#FB7185;margin-bottom:6px;font-weight:700">⚠️ ملاحظة مهمة:</div>
-        فتح index.html مباشرة (file://) قد يمنع الاتصال.<br><br>
-        الحل: ارفعه على <strong style="color:#818CF8">GitHub Pages</strong> أو شغّله بـ:
-        <code style="display:block;margin-top:8px;background:#0F172A;padding:8px;border-radius:6px;color:#A5F3FC">npx serve .</code>
-      </div>
-      <button onclick="location.reload()" style="background:linear-gradient(135deg,#4F46E5,#8B5CF6);color:#fff;border:none;padding:11px 24px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer">
-        🔄 إعادة المحاولة
-      </button>
-    </div>`;
-}
-
-boot();
-</script>
-</body>
-</html>/* ═══════════════════════════════════════════════
-   BOOT — يعمل من file:// و http:// على حد سواء
+   APP INITIALIZATION & BOOTSTRAP
 ═══════════════════════════════════════════════ */
 async function boot(){
   S.lang = localStorage.getItem('lang') || 'fr';
   S.dark = localStorage.getItem('dark') !== 'false';
 
-  const app = document.getElementById('app');
-
-  // ── 1. Check Supabase keys ────────────────────
-  if(!SUPABASE_URL || SUPABASE_URL === 'YOUR_SUPABASE_URL' ||
-     !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY'){
-    app.innerHTML = `
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:14px;background:#0F172A">
-        <div style="font-size:52px">⚙️</div>
-        <div style="font-size:20px;font-weight:800;color:#F1F5F9">إعداد مطلوب</div>
-        <div style="font-size:13px;color:#94A3B8;max-width:300px;line-height:1.7">افتح <code style="background:#1E293B;padding:2px 6px;border-radius:4px;color:#818CF8">index.html</code> في محرر نصوص وغيّر هذين السطرين:</div>
-        <div style="background:#1E293B;border-radius:12px;padding:16px;width:100%;max-width:380px;font-size:12px;color:#A5F3FC;line-height:2;border:1px solid rgba(255,255,255,0.1);text-align:left;direction:ltr">
-          const SUPABASE_URL = '<span style="color:#FB7185">YOUR_SUPABASE_URL</span>';<br>
-          const SUPABASE_ANON_KEY = '<span style="color:#FB7185">YOUR_SUPABASE_ANON_KEY</span>';
-        </div>
-        <a href="https://supabase.com/dashboard" target="_blank" style="background:linear-gradient(135deg,#4F46E5,#8B5CF6);color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px">فتح Supabase →</a>
-      </div>`;
-    return;
-  }
-
-  // ── 2. Init Supabase client safely ───────────
-  try {
-    if(typeof supabase === 'undefined' || !supabase.createClient){
-      throw new Error('Supabase CDN not loaded — check internet connection');
-    }
-    sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  } catch(err) {
-    showError('❌', 'خطأ في تحميل Supabase', err.message);
-    return;
-  }
-
-  // ── 3. Hard timeout — never freeze ───────────
-  const timeout = setTimeout(() => {
-    if(S.loading){
-      S.loading = false;
-      render(); // Show auth screen after 4s no matter what
-    }
-  }, 4000);
-
-  // ── 4. Auth state listener ────────────────────
-  try {
-    sb.auth.onAuthStateChange(async(event, session) => {
-      const hadUser = !!S.user;
-      S.user = session?.user || null;
-
-      if(S.user && !hadUser){
-        // Just logged in — load data
-        clearTimeout(timeout);
-        try {
-          const {data:p} = await sb.from('profiles').select('*').eq('id', S.user.id).single();
-          S.profile = p;
-        } catch(e){ S.profile = null; }
-        await loadCategories();
-        await loadMonthData();
-        await loadReminders();
-      } else if(!S.user && hadUser){
-        // Logged out — clear data
-        S.profile=null; S.categories=[]; S.transactions=[]; S.reminders=[]; S.monthBalance=null;
-      }
-
-      clearTimeout(timeout);
-      S.loading = false;
-      render();
-    });
-
-    // ── 5. Check existing session ─────────────
-    const { data: { session }, error } = await sb.auth.getSession();
-    if(error) throw error;
-
-    if(!session){
-      // No session = show login right away
-      clearTimeout(timeout);
-      S.loading = false;
-      render();
-    }
-    // If session exists, onAuthStateChange will handle it
-
-  } catch(err){
-    clearTimeout(timeout);
+  const profile = getLocalData('profile', null);
+  if(profile) {
+    S.profile = profile;
+    await loadCategories();
+    await loadMonthData();
+    await loadReminders();
     S.loading = false;
-    const isNetwork = err.message && (err.message.includes('fetch') || err.message.includes('network') || err.message.includes('Failed'));
-    showError(
-      isNetwork ? '🔌' : '❌',
-      isNetwork ? 'لا يوجد اتصال بـ Supabase' : 'خطأ في الإعداد',
-      isNetwork
-        ? 'تأكد من: ① مفاتيح Supabase صحيحة ② الاتصال بالإنترنت'
-        : err.message,
-      true
-    );
+    render();
+  } else {
+    S.loading = false;
+    renderOnboarding();
   }
 }
 
-function showError(emoji, title, msg, showTip=false){
-  document.getElementById('app').innerHTML = `
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:14px;background:#0F172A">
-      <div style="font-size:52px">${emoji}</div>
-      <div style="font-size:19px;font-weight:800;color:#F1F5F9">${title}</div>
-      <div style="font-size:13px;color:#94A3B8;max-width:300px;line-height:1.7">${msg}</div>
-      ${showTip ? `
-      <div style="background:#1E293B;border-radius:12px;padding:14px;width:100%;max-width:360px;font-size:12px;color:#94A3B8;border:1px solid rgba(255,255,255,0.08);text-align:left;direction:ltr">
-        <div style="color:#F59E0B;margin-bottom:8px;font-weight:700">💡 للتشغيل المحلي:</div>
-        <code style="color:#A5F3FC">npx serve .</code>  ثم افتح  <code style="color:#A5F3FC">http://localhost:3000</code><br><br>
-        <div style="color:#94A3B8">أو ارفع الملفات على <strong style="color:#818CF8">GitHub Pages</strong></div>
-      </div>` : ''}
-      <button onclick="location.reload()" style="background:linear-gradient(135deg,#4F46E5,#8B5CF6);color:#fff;border:none;padding:12px 24px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer">🔄 إعادة المحاولة</button>
-    </div>`;
-}
-
-boot();
+/* ═══════════════════════════════════════════════
+   DOM READY EVENT TRIGGER
+═══════════════════════════════════════════════ */
+window.onload = function() {
+  boot();
+};
 </script>
 </body>
 </html>
